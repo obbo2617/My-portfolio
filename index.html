@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Devfolio — Mohamed Hamed MOHAMED | Software Engineering & AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app-shell">
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <nav class="nav-group nav-left">
+        <button class="nav-btn active" data-tab="map">Map</button>
+        <button class="nav-btn" data-tab="documentation">Documentation</button>
+      </nav>
+
+      <div class="brand-title" onclick="switchTab('map')">Devfolio</div>
+
+      <nav class="nav-group nav-right">
+        <button class="nav-btn" data-tab="languages">Languages</button>
+        <button class="nav-btn" data-tab="projects">Projects</button>
+        <button class="nav-btn" data-tab="about">About</button>
+      </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <div class="workspace">
+      <!-- LEFT SIDEBAR -->
+      <aside class="sidebar">
+        <div>
+          <!-- Profile + Photo -->
+          <div class="profile-box">
+            <label for="photo-upload" class="avatar-slot" title="Click to change photo">
+              <img id="avatar-preview" src="profile.jpg" alt="Mohamed Hamed" onerror="this.style.display='none'; document.getElementById('avatar-fallback').style.display='flex';" />
+              <div id="avatar-fallback" class="avatar-fallback" style="display: none;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+              </div>
+              <span class="avatar-hover-hint">Photo</span>
+            </label>
+            <input type="file" id="photo-upload" accept="image/*" hidden />
+
+            <div class="profile-meta">
+              <div class="profile-name">Mohamed Hamed</div>
+              <div class="profile-role">Software Engineering • AI Track</div>
+              <div class="profile-handle">@obbo2617</div>
+            </div>
+          </div>
+
+          <!-- Filters (Toutes les cases cochées) -->
+          <div class="filter-section-title">Filters</div>
+
+          <select id="category-select" class="filter-dropdown" aria-label="Project Filter">
+            <option value="all">All Projects (4)</option>
+            <option value="ai">AI & Web Apps</option>
+            <option value="platform">Full-Stack Platforms</option>
+          </select>
+
+          <div class="checkbox-list" id="lang-filters">
+            <label class="checkbox-item">
+              <input type="checkbox" value="French" checked />
+              <span>French</span>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" value="Arabic" checked />
+              <span>Arabic</span>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" value="English" checked />
+              <span>English</span>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" value="JavaScript" checked />
+              <span>JavaScript / React</span>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" value="Git" checked />
+              <span>Git Certified</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Bottom Mini Profile -->
+        <div class="sidebar-footer" onclick="openContactModal()">
+          <div class="mini-avatar">
+            <img id="mini-avatar-preview" src="profile.jpg" alt="MH" onerror="this.style.display='none'; this.parentElement.textContent='MH';" />
+          </div>
+          <div class="mini-info">
+            <div class="mini-name">Mohamed Hamed MOHAMED</div>
+            <div class="mini-email">Dakar, Senegal • DUNIS AFRICA</div>
+          </div>
+          <span class="chevron-icon">⌄</span>
+        </div>
+      </aside>
+
+      <!-- MAIN PANEL -->
+      <main class="main-panel">
+
+        <!-- VIEW 1: MAP (DEFAULT DASHBOARD) -->
+        <section id="view-map" class="view-section active">
+          <div class="map-stage">
+            <div class="map-overlay-text">
+              <span class="subtitle-cyan">Interactive</span>
+              <div class="title-main">Global Connections</div>
+              <div class="title-sub">Cross-Border Collaboration</div>
+            </div>
+
+            <!-- Interactive World Map -->
+            <svg class="world-svg" viewBox="0 0 1000 420" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <filter id="pinGlow" x="-50%" y="-50%" width="200%" height="200%">
+                  <feGaussianBlur stdDeviation="4" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+
+              <g class="continent-shape">
+                <path d="M120,75 L195,65 L255,95 L275,140 L235,185 L205,215 L180,195 L155,155 L115,120 Z" />
+                <path d="M245,235 L295,245 L325,295 L300,365 L265,390 L250,330 L235,275 Z" />
+                <path d="M315,35 L370,30 L380,65 L335,75 Z" />
+                <path d="M445,75 L520,65 L560,95 L545,140 L485,150 L445,130 Z" />
+                <path d="M445,165 L525,165 L565,215 L550,295 L505,345 L475,290 L435,235 Z" />
+                <path d="M565,75 L730,65 L825,105 L810,185 L725,215 L635,205 L575,155 Z" />
+                <path d="M745,235 L795,240 L805,265 L755,265 Z" />
+                <path d="M775,295 L855,295 L870,345 L805,360 L770,335 Z" />
+              </g>
+
+              <path class="arc-line" d="M448,215 Q340,145 215,145" />
+              <path class="arc-line" d="M448,215 Q465,155 485,115" />
+              <path class="arc-line" d="M448,215 Q515,195 565,185" />
+              <path class="arc-line" d="M448,215 Q450,195 456,192" />
+              <path class="arc-line" d="M485,115 Q630,90 765,145" />
+              <path class="arc-line" d="M448,215 Q370,260 290,295" />
+
+              <g class="map-pin" data-city="Dakar, Senegal" data-note="Software Engineering at DUNIS AFRICA & AI Track" transform="translate(448, 215)">
+                <circle class="pin-pulse" r="10" />
+                <path class="pin-shape" filter="url(#pinGlow)" d="M0,-18 C-7,-18 -12,-13 -12,-6 C-12,3 0,14 0,14 C0,14 12,3 12,-6 C12,-13 7,-18 0,-18 Z" />
+                <circle class="pin-dot" cx="0" cy="-7" r="3.5" />
+              </g>
+
+              <g class="map-pin" data-city="Nouakchott, Mauritania" data-note="Mauritanian Heritage • Arabic & French Fluency" transform="translate(456, 192)">
+                <path class="pin-shape" filter="url(#pinGlow)" d="M0,-16 C-6,-16 -10,-11 -10,-5 C-10,2 0,12 0,12 C0,12 10,2 10,-5 C10,-11 6,-16 0,-16 Z" />
+                <circle class="pin-dot" cx="0" cy="-6" r="3" />
+              </g>
+
+              <g class="map-pin" data-city="Banjul, The Gambia" data-note="Gambian Heritage • English & West African Networks" transform="translate(442, 226)">
+                <path class="pin-shape" filter="url(#pinGlow)" d="M0,-15 C-5.5,-15 -9.5,-10.5 -9.5,-5 C-9.5,2 0,11 0,11 C0,11 9.5,2 9.5,-5 C9.5,-10.5 5.5,-15 0,-15 Z" />
+                <circle class="pin-dot" cx="0" cy="-5.5" r="2.8" />
+              </g>
+
+              <g class="map-pin" data-city="Paris, Europe" data-note="Francophone Tech Ecosystem & Open Source" transform="translate(485, 115)">
+                <path class="pin-shape" filter="url(#pinGlow)" d="M0,-16 C-6,-16 -10,-11 -10,-5 C-10,2 0,12 0,12 C0,12 10,2 10,-5 C10,-11 6,-16 0,-16 Z" />
+                <circle class="pin-dot" cx="0" cy="-6" r="3" />
+              </g>
+
+              <g class="map-pin" data-city="MENA Region" data-note="Arabic Technical Collaboration & Cloud Deployment" transform="translate(565, 185)">
+                <path class="pin-shape" filter="url(#pinGlow)" d="M0,-16 C-6,-16 -10,-11 -10,-5 C-10,2 0,12 0,12 C0,12 10,2 10,-5 C10,-11 6,-16 0,-16 Z" />
+                <circle class="pin-dot" cx="0" cy="-6" r="3" />
+              </g>
+
+              <g class="map-pin" data-city="North America" data-note="Modern Web Hosting, AI APIs & Git Workflows" transform="translate(215, 145)">
+                <path class="pin-shape" filter="url(#pinGlow)" d="M0,-16 C-6,-16 -10,-11 -10,-5 C-10,2 0,12 0,12 C0,12 10,2 10,-5 C10,-11 6,-16 0,-16 Z" />
+                <circle class="pin-dot" cx="0" cy="-6" r="3" />
+              </g>
+
+              <g class="map-pin" data-city="East Asia" data-note="Global Software Architecture & Developer Tools" transform="translate(765, 145)">
+                <path class="pin-shape" filter="url(#pinGlow)" d="M0,-16 C-6,-16 -10,-11 -10,-5 C-10,2 0,12 0,12 C0,12 10,2 10,-5 C10,-11 6,-16 0,-16 Z" />
+                <circle class="pin-dot" cx="0" cy="-6" r="3" />
+              </g>
+            </svg>
+
+            <div class="pin-tooltip" id="pin-tooltip"></div>
+          </div>
+
+          <!-- BOTTOM GRID: DOCUMENTATION + LANGUAGE PROFICIENCY -->
+          <div class="dashboard-bottom">
+            <div>
+              <div class="section-header">
+                <h3>Project Documentation</h3>
+              </div>
+
+              <div class="docs-grid" id="dashboard-docs-grid">
+                <article class="doc-card glow-cyan" data-category="ai">
+                  <div>
+                    <h4>Minimal AI Chat</h4>
+                    <p>Capstone conversational AI web interface designed for low-latency responses, clean UX, and intuitive prompt workflows.</p>
+                  </div>
+                  <div class="doc-actions">
+                    <button class="doc-link-btn" onclick="openDocModal('ai-chat')">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                      Read Docs
+                    </button>
+                    <a class="doc-link-btn" href="https://splendorous-cannoli-1277c7.netlify.app" target="_blank" rel="noopener">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                      Live App
+                    </a>
+                  </div>
+                </article>
+
+                <article class="doc-card glow-cyan" data-category="platform">
+                  <div>
+                    <h4>EduAfrik Hub</h4>
+                    <p>Collaborative academic management platform built with classmates to streamline school administration, courses, and student workflows.</p>
+                  </div>
+                  <div class="doc-actions">
+                    <button class="doc-link-btn" onclick="openDocModal('eduafrik')">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                      Read Docs
+                    </button>
+                    <a class="doc-link-btn" href="https://eduafrik-hub.lovable.app" target="_blank" rel="noopener">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                      Live App
+                    </a>
+                  </div>
+                </article>
+
+                <article class="doc-card glow-gold" data-category="platform">
+                  <div>
+                    <h4>Sen-Pro Connect</h4>
+                    <p>Local service marketplace connecting households in Senegal with trusted independent providers such as babysitters and home specialists.</p>
+                  </div>
+                  <div class="doc-actions">
+                    <button class="doc-link-btn" onclick="openDocModal('sen-pro')">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                      Read Docs
+                    </button>
+                    <a class="doc-link-btn" href="https://sen-pro-connect.lovable.app" target="_blank" rel="noopener">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                      Live App
+                    </a>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <!-- Language Proficiency Rings -->
+            <div>
+              <div class="section-header">
+                <h3>Language Proficiency</h3>
+                <span class="code-badge"></></span>
+              </div>
+
+              <div class="lang-rings-wrap">
+                <div class="lang-ring-item" onclick="switchTab('languages')">
+                  <div class="ring-circle ring-cyan">
+                    <span class="lang-code">FR</span>
+                    <span class="lang-name">French</span>
+                    <span class="lang-sub">Fluent</span>
+                  </div>
+                </div>
+
+                <div class="lang-ring-item" onclick="switchTab('languages')">
+                  <div class="ring-circle ring-gold">
+                    <span class="lang-code">AR</span>
+                    <span class="lang-name">Arabic</span>
+                    <span class="lang-stars">★★★★★</span>
+                  </div>
+                </div>
+
+                <div class="lang-ring-item" onclick="switchTab('languages')">
+                  <div class="ring-circle ring-cyan">
+                    <span class="lang-code">EN</span>
+                    <span class="lang-name">English</span>
+                    <span class="lang-stars">★★★★★</span>
+                  </div>
+                </div>
+
+                <div class="lang-ring-item" onclick="switchTab('languages')">
+                  <div class="ring-circle ring-gold">
+                    <span class="lang-code">JS</span>
+                    <span class="lang-name">Web Stack</span>
+                    <span class="lang-stars">★★★★☆</span>
+                  </div>
+                </div>
+
+                <div class="lang-ring-item" onclick="switchTab('about')">
+                  <div class="ring-circle ring-cyan">
+                    <span class="lang-code">GIT</span>
+                    <span class="lang-name">GitKraken</span>
+                    <span class="lang-sub"></></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: DOCUMENTATION -->
+        <section id="view-documentation" class="view-section">
+          <div class="page-header">
+            <h2>Technical Documentation & Architecture</h2>
+            <p>System design notes, user workflows, and live deployments for all four software projects.</p>
+          </div>
+
+          <div class="full-grid">
+            <article class="doc-card glow-cyan">
+              <div>
+                <h4>01. Minimal AI Chat — Capstone Project</h4>
+                <p>Built a streamlined AI conversational client focused on fast prompt submission, readable response formatting, and zero interface clutter. Hosted on Netlify for instant global access.</p>
+              </div>
+              <div class="doc-actions">
+                <button class="doc-link-btn" onclick="openDocModal('ai-chat')">Architecture Spec</button>
+                <a class="doc-link-btn" href="https://splendorous-cannoli-1277c7.netlify.app" target="_blank" rel="noopener">Open Deployment ↗</a>
+              </div>
+            </article>
+
+            <article class="doc-card glow-cyan">
+              <div>
+                <h4>02. EduAfrik Hub — Team School Platform</h4>
+                <p>Co-engineered with fellow Computer Science students to centralize school schedules, student records, and academic announcements into one unified web dashboard.</p>
+              </div>
+              <div class="doc-actions">
+                <button class="doc-link-btn" onclick="openDocModal('eduafrik')">Architecture Spec</button>
+                <a class="doc-link-btn" href="https://eduafrik-hub.lovable.app" target="_blank" rel="noopener">Open Deployment ↗</a>
+              </div>
+            </article>
+
+            <article class="doc-card glow-gold">
+              <div>
+                <h4>03. GlowBook — Beauty Salon Booking System</h4>
+                <p>Personal project developed and demonstrated during AI classes at DUNIS AFRICA. Enables beauty salons and clients to schedule treatments and manage appointments smoothly.</p>
+              </div>
+              <div class="doc-actions">
+                <button class="doc-link-btn" onclick="openDocModal('glowbook')">Architecture Spec</button>
+                <a class="doc-link-btn" href="https://glow-book-4xlqzbk0x-obbomohamedhamed-8642s-projects.vercel.app" target="_blank" rel="noopener">Open Deployment ↗</a>
+              </div>
+            </article>
+
+            <article class="doc-card glow-gold">
+              <div>
+                <h4>04. Sen-Pro Connect — Service Marketplace</h4>
+                <p>Solo full-stack platform designed to bridge the gap between everyday clients and verified service providers (babysitters, tutors, technicians) across Senegal.</p>
+              </div>
+              <div class="doc-actions">
+                <button class="doc-link-btn" onclick="openDocModal('sen-pro')">Architecture Spec</button>
+                <a class="doc-link-btn" href="https://sen-pro-connect.lovable.app" target="_blank" rel="noopener">Open Deployment ↗</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- VIEW 3: LANGUAGES -->
+        <section id="view-languages" class="view-section">
+          <div class="page-header">
+            <h2>Spoken Languages & Technical Stack</h2>
+            <p>Multilingual communication across West Africa and international engineering environments.</p>
+          </div>
+
+          <div class="full-grid">
+            <div class="detail-card">
+              <h3>French — Professional & Academic</h3>
+              <p>Primary language of higher education at DUNIS AFRICA in Dakar, technical documentation, and Francophone West African collaboration.</p>
+              <div class="tag-row">
+                <span class="tag">Technical Writing</span>
+                <span class="tag">Presentations</span>
+                <span class="tag">Team Leadership</span>
+              </div>
+            </div>
+
+            <div class="detail-card">
+              <h3>Arabic — Native / Heritage</h3>
+              <p>Rooted in Mauritanian heritage, enabling seamless communication across North and West Africa as well as the broader MENA region.</p>
+              <div class="tag-row">
+                <span class="tag">Cross-Cultural Bridge</span>
+                <span class="tag">Fluent Speaking</span>
+              </div>
+            </div>
+
+            <div class="detail-card">
+              <h3>English — Technical & Global</h3>
+              <p>Rooted in Gambian heritage and daily software engineering workflows: reading API documentation, Git version control, and global collaboration.</p>
+              <div class="tag-row">
+                <span class="tag">Software Docs</span>
+                <span class="tag">International Teams</span>
+              </div>
+            </div>
+
+            <div class="detail-card">
+              <h3>Programming & AI Engineering Stack</h3>
+              <p>Core technologies used to design, version, and deploy modern responsive web and AI applications.</p>
+              <div class="tag-row">
+                <span class="tag">HTML5</span>
+                <span class="tag">CSS3</span>
+                <span class="tag">JavaScript</span>
+                <span class="tag">AI Workflows</span>
+                <span class="tag">Git & GitHub</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: PROJECTS -->
+        <section id="view-projects" class="view-section">
+          <div class="page-header">
+            <h2>Deployed Projects</h2>
+            <p>Live web applications built individually and collaboratively during my Software Engineering studies.</p>
+          </div>
+
+          <div class="full-grid">
+            <article class="doc-card glow-cyan">
+              <div>
+                <h4>Minimal AI Chat</h4>
+                <p>Capstone AI assistant interface built for speed, clarity, and responsive cross-device usability.</p>
+                <div class="tag-row">
+                  <span class="tag">AI Integration</span>
+                  <span class="tag">Frontend UI</span>
+                  <span class="tag">Netlify</span>
+                </div>
+              </div>
+              <div class="doc-actions" style="margin-top:16px;">
+                <a class="doc-link-btn" href="https://splendorous-cannoli-1277c7.netlify.app" target="_blank" rel="noopener">Launch Site ↗</a>
+                <a class="doc-link-btn" href="https://github.com/obbo2617" target="_blank" rel="noopener">GitHub</a>
+              </div>
+            </article>
+
+            <article class="doc-card glow-cyan">
+              <div>
+                <h4>EduAfrik Hub</h4>
+                <p>Collaborative school management platform built with classmates to digitize academic organization.</p>
+                <div class="tag-row">
+                  <span class="tag">Team Project</span>
+                  <span class="tag">EdTech</span>
+                  <span class="tag">Dashboard</span>
+                </div>
+              </div>
+              <div class="doc-actions" style="margin-top:16px;">
+                <a class="doc-link-btn" href="https://eduafrik-hub.lovable.app" target="_blank" rel="noopener">Launch Site ↗</a>
+                <a class="doc-link-btn" href="https://github.com/obbo2617" target="_blank" rel="noopener">GitHub</a>
+              </div>
+            </article>
+
+            <article class="doc-card glow-gold">
+              <div>
+                <h4>GlowBook</h4>
+                <p>Beauty salon appointment and client management app presented as an AI class demo at DUNIS AFRICA.</p>
+                <div class="tag-row">
+                  <span class="tag">Solo Build</span>
+                  <span class="tag">Booking UX</span>
+                  <span class="tag">Vercel</span>
+                </div>
+              </div>
+              <div class="doc-actions" style="margin-top:16px;">
+                <a class="doc-link-btn" href="https://glow-book-4xlqzbk0x-obbomohamedhamed-8642s-projects.vercel.app" target="_blank" rel="noopener">Launch Site ↗</a>
+                <a class="doc-link-btn" href="https://github.com/obbo2617" target="_blank" rel="noopener">GitHub</a>
+              </div>
+            </article>
+
+            <article class="doc-card glow-gold">
+              <div>
+                <h4>Sen-Pro Connect</h4>
+                <p>Peer-to-peer local services platform connecting customers with babysitters and skilled service providers.</p>
+                <div class="tag-row">
+                  <span class="tag">Solo Build</span>
+                  <span class="tag">Marketplace</span>
+                  <span class="tag">Senegal</span>
+                </div>
+              </div>
+              <div class="doc-actions" style="margin-top:16px;">
+                <a class="doc-link-btn" href="https://sen-pro-connect.lovable.app" target="_blank" rel="noopener">Launch Site ↗</a>
+                <a class="doc-link-btn" href="https://github.com/obbo2617" target="_blank" rel="noopener">GitHub</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- VIEW 5: ABOUT -->
+        <section id="view-about" class="view-section">
+          <div class="page-header">
+            <h2>About Mohamed Hamed MOHAMED</h2>
+            <p>Software Engineering Student • Future AI Engineer • Multilingual Developer</p>
+          </div>
+
+          <div class="full-grid">
+            <div class="detail-card">
+              <div style="display:flex; align-items:center; gap:14px; margin-bottom:14px;">
+                <img src="profile.jpg" alt="Mohamed Hamed MOHAMED" style="width:62px; height:62px; border-radius:12px; object-fit:cover; border:2px solid #38e8ff;" onerror="this.style.display='none'" />
+                <div>
+                  <h3 style="margin-bottom:2px;">Profile & Career Focus</h3>
+                  <span style="font-size:0.78rem; color:#8b98a9;">Software Engineering • AI Specialization</span>
+                </div>
+              </div>
+              <p>I am a 21-year-old <strong>Software Engineering</strong> student currently in my second year at <strong>DUNIS AFRICA</strong> in Dakar, Senegal, specializing toward <strong>AI Engineering</strong>. With Mauritanian, Gambian, and Senegalese roots, I combine full-stack software development, intelligent AI interfaces, and trilingual fluency (French, Arabic, English) to build impactful digital solutions.</p>
+              <div class="tag-row">
+                <span class="tag">Software Engineering</span>
+                <span class="tag">AI Engineering Focus</span>
+                <span class="tag">Age: 21</span>
+                <span class="tag">Dakar, Senegal</span>
+                <span class="tag">Mauritanian • Gambian • Senegalese</span>
+              </div>
+              <div class="tag-row" style="margin-top:18px;">
+                <a class="doc-link-btn" href="https://github.com/obbo2617" target="_blank" rel="noopener">GitHub (@obbo2617) ↗</a>
+                <a class="doc-link-btn" href="https://www.linkedin.com/in/mohamed-hamed-obbo-95849b396" target="_blank" rel="noopener">LinkedIn ↗</a>
+                <a class="doc-link-btn" href="https://www.instagram.com/mohamed_hamed78/" target="_blank" rel="noopener">Instagram ↗</a>
+              </div>
+            </div>
+
+            <div class="detail-card">
+              <h3>Verified Certification</h3>
+              <div class="cert-banner">
+                <strong>Git Certified by GitKraken — Foundations of Git</strong>
+                <span>Issued to Mohamed Hamed MOHAMED • Date: 2026-10-28 • Certificate ID: <code>Itwrocswxd</code></span>
+              </div>
+
+              <div class="cert-preview-box" onclick="openCertModal()" title="Click to enlarge certificate">
+                <img id="cert-img" src="certificat-gitkraken.png" alt="GitKraken Certificate - Mohamed Hamed MOHAMED" onerror="this.style.display='none'; document.getElementById('cert-fallback').style.display='flex';" />
+                <div id="cert-fallback" class="cert-fallback-card" style="display:none;">
+                  <div class="cert-badge-top">GITKRAKEN LEARN • VERIFIED CREDENTIAL</div>
+                  <div class="cert-badge-title">Git Certified by GitKraken</div>
+                  <div class="cert-badge-sub">Foundations of Git — Certification Course</div>
+                  <div class="cert-badge-holder">Mohamed Hamed MOHAMED</div>
+                  <div class="cert-badge-meta">Issued: 2026-10-28 • ID: Itwrocswxd</div>
+                </div>
+                <span class="cert-zoom-hint">Click to view full certificate</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- FOOTER BAR -->
+    <footer class="bottombar">
+      <div class="social-links">
+        <span>Social profiles</span>
+
+        <a href="https://github.com/obbo2617" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          GitHub
+        </a>
+
+        <a href="https://www.linkedin.com/in/mohamed-hamed-obbo-95849b396" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+          LinkedIn
+        </a>
+
+        <a href="https://www.instagram.com/mohamed_hamed78/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+          Instagram
+        </a>
+      </div>
+
+      <button class="contact-trigger" onclick="openContactModal()">Contact info</button>
+    </footer>
+  </div>
+
+  <!-- MODAL FOR DOCS / CONTACT / CERTIFICATE -->
+  <div class="modal-backdrop" id="info-modal" onclick="closeModalOnBackdrop(event)">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modal-title">Project Specification</h3>
+        <button class="modal-close" onclick="closeModal()">×</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-foot" id="modal-foot"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
